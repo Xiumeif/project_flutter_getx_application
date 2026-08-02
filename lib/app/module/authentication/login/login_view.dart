@@ -35,6 +35,20 @@ class LoginView extends GetView<LoginController> {
                       controller.onLogin();
                     },
                 ),
+                  SizedBox(height: 10,),
+                  Center(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text("Don't have any accounts?"),
+                        TextButton(onPressed: (
+                            //
+                            ){},
+                            child: const Text('Sign up'))
+                      ],
+                    ),
+                    
+                  )
               ],
             ),
         ),

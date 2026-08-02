@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:project_flutter_getx_application/app/module/authentication/login/login_binding.dart';
 import 'package:project_flutter_getx_application/app/module/authentication/login/login_view.dart';
+import 'package:project_flutter_getx_application/app/module/authentication/register/register_binding.dart';
+import 'package:project_flutter_getx_application/app/module/authentication/register/register_view.dart';
 import 'package:project_flutter_getx_application/app/module/home/home_binding.dart';
 import 'package:project_flutter_getx_application/app/module/home/home_view.dart';
 import 'package:project_flutter_getx_application/app/module/splash/splash_binding.dart';
@@ -30,6 +32,7 @@ class MyApp extends StatelessWidget {
        GetPage(name: "/", page: ()=> SplashView(), binding: SplashBinding(), transition: Transition.leftToRight),
        GetPage(name: "/home", page: ()=> HomeView(), binding: HomeBinding(), transition: Transition.leftToRight),
        GetPage(name: "/login", page: ()=> LoginView(), binding: LoginBinding(), transition: Transition.leftToRight),
+       GetPage(name: "/register", page: ()=> RegisterView(), binding: RegisterBinding(), transition: Transition.leftToRight)
      ]
     );
 
