@@ -1,8 +1,11 @@
 import 'package:get/get.dart';
 import 'package:project_flutter_getx_application/app/data/access_token.dart';
 
+
+
 class HomeController extends GetxController{
   var loading = false.obs;
+
 
   Future<void> onLogout() async{
     loading.value = true;

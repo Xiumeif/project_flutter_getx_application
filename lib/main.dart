@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:project_flutter_getx_application/app/cores/models/network/api_network_service.dart';
+import 'package:project_flutter_getx_application/app/cores/models/network/api_network_service_impl.dart';
+import 'package:project_flutter_getx_application/app/cores/models/repository/auth_responsitory.dart';
+import 'package:project_flutter_getx_application/app/cores/models/repository/repository_service_impl.dart';
 import 'package:project_flutter_getx_application/app/module/authentication/login/login_binding.dart';
 import 'package:project_flutter_getx_application/app/module/authentication/login/login_view.dart';
 import 'package:project_flutter_getx_application/app/module/authentication/register/register_binding.dart';
@@ -9,7 +14,10 @@ import 'package:project_flutter_getx_application/app/module/home/home_view.dart'
 import 'package:project_flutter_getx_application/app/module/splash/splash_binding.dart';
 import 'package:project_flutter_getx_application/app/module/splash/splash_view.dart';
 
-void main() {
+Future<void> main() async {
+  await GetStorage.init();
+  Get.lazyPut<ApiNetworkService>(() => ApiNetworkServiceImpl(), fenix: true);
+  Get.lazyPut<AuthRepository>(() => AuthRepositoryImpl(), fenix: true);
   runApp(const MyApp());
 }
 
