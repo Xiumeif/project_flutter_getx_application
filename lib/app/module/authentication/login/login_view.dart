@@ -9,6 +9,7 @@ class LoginView extends GetView<LoginController> {
   const LoginView({super.key});
   @override
   Widget build(BuildContext context) {
+    // Get.put(LoginController());
     return Obx((){
       return Scaffold(
         appBar: AppBar(
@@ -17,26 +18,28 @@ class LoginView extends GetView<LoginController> {
           backgroundColor: Colors.amberAccent,
         ),
         body: Container(
-            padding: EdgeInsets.symmetric(vertical: 16, horizontal: 35),
-            child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  CustomInputWidgets(
+          padding: EdgeInsets.symmetric(vertical: 16, horizontal: 35),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomInputWidgets(
                   controller: controller.usernameController.value,
-                    hintText: "Username", label: "username"),
-                  CustomInputWidgets(
-                    controller: controller.passwordController.value,
-                    hintText: "Password", label: "password"),
-                  SizedBox(height: 30,),
-                  CustomButtonWidget(
-                    loading: controller.loading.value,
-                    label: "Login",
-                    onClick:(){
-                      controller.onLogin();
-                    },
-                ),
-              ],
-            ),
+                  hintText: "Username", label: "username"),
+              CustomInputWidgets(
+                  controller: controller.passwordController.value,
+                  hintText: "Password", label: "password"),
+              SizedBox(height: 30,),
+              CustomButtonWidget(
+                loading: controller.loading.value,
+                label: "Login",
+                onClick:(){
+                  controller.onLogin();
+                },
+              ),
+              SizedBox(height: 10,),
+
+            ],
+          ),
         ),
       );
     });
